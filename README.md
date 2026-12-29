@@ -1,21 +1,16 @@
-# Varoon Kumar: Portfolio
+# Varoon Kumar: online resume
 
-My personal portfolio site: a single-page resume covering my education, skills, freelance experience, projects and contact details.
+Online resume of Varoon Kumar, made for Web Engineering Assignment 1 at Iqra University.
 
-**Live site:** https://varoonhotwani.github.io
+**Live website:** https://varoonhotwani.github.io/
 
-## Features
+| File | What it does |
+|---|---|
+| `index.html` | Page structure and content |
+| `style.css` | Layout, colours, dark theme, phone and print styles |
+| `script.js` | Skill filter, dark theme, phone menu, copy email, print |
+| `photo.webp`, `archivo.woff2` | Portrait and font |
 
-- Light and dark theme toggle that remembers your choice
-- Filterable project grid (All, Web, AI, Academic) and tabbed skills list
-- Typing animation in the header, scroll-reveal sections and a copy-email button
-- Responsive layout with a mobile menu
+Choosing a skill shows only the projects that use it. No libraries or templates are used.
 
-## Tech
-
-- Plain HTML, CSS and JavaScript in one file, no frameworks or build step
-- Hosted on GitHub Pages
-
-## Run locally
-
-Open `index.html` in any browser.
+Font: [Archivo](https://github.com/Omnibus-Type/Archivo), SIL Open Font License.

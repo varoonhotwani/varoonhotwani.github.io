@@ -1,0 +1,219 @@
+/* Archivo is one variable font: wide and heavy for headings, normal for text */
+@font-face {
+  font-family: "Archivo";
+  src: url("archivo.woff2") format("woff2");
+  font-weight: 100 900;
+  font-stretch: 62% 125%;
+  font-display: swap;
+}
+
+/* ---------- Colours ---------- */
+:root {
+  --page: #ffffff;
+  --ink: #14233b;
+  --soft: #53627a;
+  --line: #cfd8e3;
+  --tint: #edf2f8;
+  --gold: #f5b81c;
+  --on-gold: #14233b;
+  --link: #1b4f9c;
+  color-scheme: light;
+}
+
+[data-theme="dark"] {
+  --page: #14233b;
+  --ink: #f3f6fa;
+  --soft: #b2c0d4;
+  --line: #3a4d6b;
+  --tint: #1e3150;
+  --link: #ffd057;
+  color-scheme: dark;
+}
+
+/* ---------- Base ---------- */
+* { box-sizing: border-box; }
+
+html { scroll-behavior: smooth; scroll-padding-top: 5rem; }
+
+body {
+  margin: 0;
+  background: var(--page);
+  color: var(--ink);
+  font: 400 1.0625rem/1.6 "Archivo", Arial, sans-serif;
+}
+
+main, .bar, footer { max-width: 72rem; margin: 0 auto; padding-inline: 1.5rem; }
+
+h1, h2, h3, p, ul { margin: 0; }
+ul { padding: 0; list-style: none; }
+img { display: block; max-width: 100%; height: auto; }
+a { color: var(--link); text-underline-offset: 0.2em; }
+
+h1, h2 { font-stretch: 125%; font-weight: 800; line-height: 1.05; letter-spacing: -0.02em; }
+h2 { font-size: 1.5rem; }
+h3 { font-size: 1.2rem; font-weight: 700; line-height: 1.3; }
+
+.note { color: var(--soft); }
+
+:focus-visible { outline: 3px solid var(--link); outline-offset: 3px; }
+
+.skip { position: absolute; left: -999px; }
+.skip:focus { left: 1rem; top: 1rem; z-index: 20; background: var(--page); padding: 0.5rem 1rem; }
+
+/* ---------- Top bar ---------- */
+.bar {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
+  min-height: 4rem;
+  background: var(--page);
+}
+
+.brand { margin-right: auto; color: var(--ink); font-weight: 800; font-stretch: 115%; text-decoration: none; }
+
+nav { display: flex; gap: 1.25rem; }
+nav a { color: var(--ink); font-size: 0.975rem; text-decoration: none; }
+nav a:hover { text-decoration: underline; }
+
+.tool {
+  min-height: 2.5rem;
+  padding: 0 0.9rem;
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  background: none;
+  color: var(--ink);
+  font: inherit;
+  font-size: 0.95rem;
+  cursor: pointer;
+}
+.tool:hover { background: var(--tint); }
+.menu-button { display: none; }
+
+/* ---------- Hero ---------- */
+.hero { display: grid; grid-template-columns: 1fr 1fr; align-items: stretch; margin-top: 0.5rem; }
+
+.hero-text { display: grid; align-content: center; gap: 1.25rem; padding: 3rem 2.5rem 3rem 0; }
+.hero h1 { font-size: clamp(2.75rem, 6.6vw, 5rem); font-weight: 900; }
+.lead { font-size: 1.35rem; line-height: 1.45; max-width: 30ch; }
+
+.hero-photo { display: flex; align-items: flex-end; justify-content: center; min-height: 28rem; background: var(--gold); overflow: hidden; }
+.hero-photo img { width: 100%; filter: grayscale(1) contrast(1.05); }
+
+.actions { display: flex; flex-wrap: wrap; gap: 0.75rem; }
+
+.button {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.875rem;
+  padding: 0 1.25rem;
+  border: 2px solid var(--ink);
+  border-radius: 4px;
+  background: var(--ink);
+  color: var(--page);
+  font: inherit;
+  font-weight: 600;
+  text-decoration: none;
+  cursor: pointer;
+}
+.button.plain { background: transparent; color: var(--ink); }
+.button.plain:hover { background: var(--tint); }
+
+/* ---------- Two-column rows ---------- */
+.row { display: grid; grid-template-columns: 18rem 1fr; gap: 1rem 3rem; padding-block: 3rem; border-bottom: 1px solid var(--line); }
+.row > div, .plain-list { display: grid; gap: 0.75rem; max-width: 42rem; }
+.plain-list li { padding-left: 1.25rem; text-indent: -1.25rem; }
+.plain-list li::before { content: ""; display: inline-block; width: 0.55rem; height: 0.55rem; margin-right: 0.7rem; background: var(--gold); }
+
+/* ---------- Skills and projects ---------- */
+.work { display: grid; grid-template-columns: 18rem 1fr; gap: 3rem; align-items: start; padding-block: 3rem; border-bottom: 1px solid var(--line); }
+
+#skills { display: grid; gap: 1rem; }
+
+/* Keep the skills in view while scrolling, if the window is tall enough to fit them */
+@media (min-width: 60.01rem) and (min-height: 58rem) {
+  #skills { position: sticky; top: 5rem; }
+}
+#skillGroups { display: grid; gap: 1rem; }
+#skillGroups h3 { margin-bottom: 0.35rem; font-size: 1rem; }
+
+.skill-list { display: flex; flex-wrap: wrap; gap: 0.35rem; }
+.skill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  min-height: 2rem;
+  padding: 0 0.6rem;
+  border: 1px solid transparent;
+  border-radius: 4px;
+  font: inherit;
+  font-size: 0.925rem;
+  color: var(--ink);
+}
+span.skill { padding-inline: 0.25rem; color: var(--soft); }
+button.skill { border-color: var(--line); background: var(--tint); cursor: pointer; }
+button.skill:hover { border-color: var(--ink); }
+button.skill b { font-weight: 700; color: var(--soft); }
+button.skill[aria-pressed="true"] { border-color: var(--gold); background: var(--gold); color: var(--on-gold); }
+button.skill[aria-pressed="true"] b { color: var(--on-gold); }
+
+.filter { display: flex; align-items: center; justify-content: space-between; gap: 1rem; min-height: 2.5rem; margin: 0.75rem 0 0.5rem; color: var(--soft); }
+
+.project { display: grid; gap: 0.4rem; padding-block: 1.4rem; border-top: 1px solid var(--line); }
+.project .stack { color: var(--soft); font-size: 0.95rem; }
+.project mark { padding: 0.05em 0.3em; background: var(--gold); color: var(--on-gold); font-weight: 600; }
+.project .links { display: flex; gap: 1.25rem; }
+
+/* ---------- Contact ---------- */
+.contact { display: grid; gap: 1.25rem; margin-block: 3rem; padding: 3rem; background: var(--gold); color: var(--on-gold); --ink: #14233b; --page: #ffffff; --tint: #ffd057; --link: #14233b; }
+.mail { font-size: clamp(1.15rem, 4.2vw, 2.4rem); font-weight: 800; font-stretch: 115%; overflow-wrap: anywhere; line-height: 1.2; }
+
+footer { padding-bottom: 2.5rem; color: var(--soft); font-size: 0.95rem; }
+
+/* ---------- Tablet and phone ---------- */
+@media (max-width: 60rem) {
+  .menu-button { display: block; }
+  nav {
+    display: none;
+    position: absolute;
+    inset: 100% 0 auto;
+    flex-direction: column;
+    gap: 0;
+    padding: 0.5rem 1.5rem 1rem;
+    background: var(--page);
+    border-bottom: 1px solid var(--line);
+  }
+  nav.open { display: flex; }
+  nav a { padding-block: 0.7rem; }
+  .bar { gap: 0.6rem; }
+  .row, .work { grid-template-columns: 1fr; padding-block: 2.25rem; }
+  .work { gap: 2.25rem; }
+  button.skill { min-height: 2.5rem; }
+}
+
+@media (max-width: 44rem) {
+  .hero { grid-template-columns: 1fr; }
+  .hero-text { order: 2; padding: 1.75rem 0; }
+  .hero-photo { min-height: 0; padding-top: 1.5rem; margin-inline: -1.5rem; }
+  .hero-photo img { width: min(88%, 24rem); }
+  .contact { margin-inline: -1.5rem; padding: 2.25rem 1.5rem; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+}
+
+/* ---------- Print: a clean paper resume ---------- */
+@media print {
+  .bar, .actions, .filter, .hero-photo, .skip, #skills > .note, .skill b { display: none; }
+  body { font-size: 10.5pt; }
+  .hero, .row, .work { display: block; padding-block: 0.6rem; }
+  .hero-text { padding: 0; }
+  .hero h1 { font-size: 26pt; }
+  #skills { position: static; margin-bottom: 0.8rem; }
+  .row h2, .work h2 { margin-bottom: 0.3rem; font-size: 14pt; }
+  .project { padding-block: 0.4rem; break-inside: avoid; }
+  .contact { margin: 0; padding: 0.6rem 0; background: none; }
+}
